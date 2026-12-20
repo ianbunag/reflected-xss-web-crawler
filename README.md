@@ -50,8 +50,6 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`requirements.txt` pins `requests==2.32.5`, `beautifulsoup4==4.15.0`, and `urllib3==1.26.20` (v1 is pinned to avoid `NotOpenSSLWarning` on macOS Python 3.9 with LibreSSL 2.8.3).
-
 ## Usage & Interface Reference
 
 Run the crawler from the repository root with your virtual environment activated:
@@ -65,8 +63,6 @@ To enable debug logging for skipped URLs and forms:
 ```bash
 LOG_LEVEL=DEBUG python crawler.py seeds.txt
 ```
-
-Outputs (`crawled.txt` and `forms.txt`) are written in the current working directory and overwritten on each run.
 
 ### Input File Format (`seeds.txt`)
 
