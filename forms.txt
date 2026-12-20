@@ -1,0 +1,1874 @@
+================================================================================
+http://localhost:4280/vulnerabilities/xss_d/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/xss_d/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: DOM Based Cross Site Scripting (XSS) :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class="selected"><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: DOM Based Cross Site Scripting (XSS)</h1>
+
+	<div class="vulnerable_code_area">
+ 
+ 		<p>Please choose a language:</p>
+
+		<form name="XSS" method="GET">
+			<select name="default">
+				<script>
+					if (document.location.href.indexOf("default=") >= 0) {
+						var lang = document.location.href.substring(document.location.href.indexOf("default=")+8);
+						document.write("<option value='" + lang + "'>" + decodeURI(lang) + "</option>");
+						document.write("<option value='' disabled='disabled'>----</option>");
+					}
+					    
+					document.write("<option value='English'>English</option>");
+					document.write("<option value='French'>French</option>");
+					document.write("<option value='Spanish'>Spanish</option>");
+					document.write("<option value='German'>German</option>");
+				</script>
+			</select>
+			<input type="submit" value="Select" />
+		</form>
+	</div>
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss/" target="_blank">https://owasp.org/www-community/attacks/xss/</a></li>
+		<li><a href="https://owasp.org/www-community/attacks/DOM_Based_XSS" target="_blank">https://owasp.org/www-community/attacks/DOM_Based_XSS</a></li>
+		<li><a href="https://www.acunetix.com/blog/articles/dom-xss-explained/" target="_blank">https://www.acunetix.com/blog/articles/dom-xss-explained/</a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=xss_d&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=xss_d&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/xss_r/
+The above URL has reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/xss_r/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Reflected Cross Site Scripting (XSS) :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class="selected"><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: Reflected Cross Site Scripting (XSS)</h1>
+
+	<div class="vulnerable_code_area">
+		<form name="XSS" action="#" method="GET">
+			<p>
+				What's your name?
+				<input type="text" name="name">
+				<input type="submit" value="Submit">
+			</p>
+
+		</form>
+		<pre>Hello p" data-xss-4ce6ba3d=1 ' data-xss-4ce6ba3d=1></script></textarea><xss-4ce6ba3d></pre>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss/" target="_blank">https://owasp.org/www-community/attacks/xss/</a></li>
+		<li><a href="https://owasp.org/www-community/xss-filter-evasion-cheatsheet" target="_blank">https://owasp.org/www-community/xss-filter-evasion-cheatsheet</a></li>
+		<li><a href="https://en.wikipedia.org/wiki/Cross-site_scripting" target="_blank">https://en.wikipedia.org/wiki/Cross-site_scripting</a></li>
+		<li><a href="https://www.cgisecurity.com/xss-faq.html" target="_blank">https://www.cgisecurity.com/xss-faq.html</a></li>
+		<li><a href="https://www.scriptalert1.com/" target="_blank">https://www.scriptalert1.com/</a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=xss_r&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=xss_r&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/xss_s/
+The above URL has reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/xss_s/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Stored Cross Site Scripting (XSS) :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class="selected"><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: Stored Cross Site Scripting (XSS)</h1>
+
+	<div class="vulnerable_code_area">
+		<form method="post" name="guestform" ">
+			<table width="550" border="0" cellpadding="2" cellspacing="1">
+				<tr>
+					<td width="100">Name *</td>
+					<td><input name="txtName" type="text" size="30" maxlength="10"></td>
+				</tr>
+				<tr>
+					<td width="100">Message *</td>
+					<td><textarea name="mtxMessage" cols="50" rows="3" maxlength="50"></textarea></td>
+				</tr>
+				<tr>
+					<td width="100">&nbsp;</td>
+					<td>
+						<input name="btnSign" type="submit" value="Sign Guestbook" onclick="return validateGuestbookForm(this.form);" />
+						<input name="btnClear" type="submit" value="Clear Guestbook" onClick="return confirmClearGuestbook();" />
+					</td>
+				</tr>
+			</table>
+
+		</form>
+		
+	</div>
+	<br />
+
+	<div id="guestbook_comments">Name: test<br />Message: This is a test comment.<br /></div>
+<div id="guestbook_comments">Name: p" data-xss-554866da=1 ' data-xss-554866da=1></script></textarea><xss-554866da><br />Message: p" data-xss-554866da=1 ' data-xss-554866da=1></script></textarea><xss-554866da><br /></div>
+
+	<br />
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/xss" target="_blank">https://owasp.org/www-community/attacks/xss</a></li>
+		<li><a href="https://owasp.org/www-community/xss-filter-evasion-cheatsheet" target="_blank">https://owasp.org/www-community/xss-filter-evasion-cheatsheet</a></li>
+		<li><a href="https://en.wikipedia.org/wiki/Cross-site_scripting" target="_blank">https://en.wikipedia.org/wiki/Cross-site_scripting</a></li>
+		<li><a href="https://www.cgisecurity.com/xss-faq.html" target="_blank">https://www.cgisecurity.com/xss-faq.html</a></li>
+		<li><a href="https://www.scriptalert1.com/" target="_blank">https://www.scriptalert1.com/</a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=xss_s&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=xss_s&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/exec/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/exec/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Command Injection :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class="selected"><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: Command Injection</h1>
+
+	<div class="vulnerable_code_area">
+		<h2>Ping a device</h2>
+
+		<form name="ping" action="#" method="post">
+			<p>
+				Enter an IP address:
+				<input type="text" name="ip" size="30">
+				<input type="submit" name="Submit" value="Submit">
+			</p>
+
+		</form>
+		<pre></pre>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://www.scribd.com/doc/2530476/Php-Endangers-Remote-Code-Execution" target="_blank">https://www.scribd.com/doc/2530476/Php-Endangers-Remote-Code-Execution</a></li>
+		<li><a href="http://www.ss64.com/bash/" target="_blank">http://www.ss64.com/bash/</a></li>
+		<li><a href="http://www.ss64.com/nt/" target="_blank">http://www.ss64.com/nt/</a></li>
+		<li><a href="https://owasp.org/www-community/attacks/Command_Injection" target="_blank">https://owasp.org/www-community/attacks/Command_Injection</a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=exec&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=exec&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/sqli/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/sqli/) ---
+<br />
+<b>Fatal error</b>:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'data-xss-7faec619=1&gt;&lt;/script&gt;&lt;/textarea&gt;&lt;xss-7faec619&gt;'' at line 1 in /var/www/html/vulnerabilities/sqli/source/low.php:11
+Stack trace:
+#0 /var/www/html/vulnerabilities/sqli/source/low.php(11): mysqli_query(Object(mysqli), 'SELECT first_na...')
+#1 /var/www/html/vulnerabilities/sqli/index.php(34): require_once('/var/www/html/v...')
+#2 {main}
+  thrown in <b>/var/www/html/vulnerabilities/sqli/source/low.php</b> on line <b>11</b><br />
+================================================================================
+http://localhost:4280/vulnerabilities/sqli_blind/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/sqli_blind/) ---
+There was an error.
+================================================================================
+http://localhost:4280/vulnerabilities/brute/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/brute/) ---
+<br />
+<b>Warning</b>:  Undefined array key "password" in <b>/var/www/html/vulnerabilities/brute/source/low.php</b> on line <b>8</b><br />
+<br />
+<b>Deprecated</b>:  md5(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/vulnerabilities/brute/source/low.php</b> on line <b>9</b><br />
+<br />
+<b>Fatal error</b>:  Uncaught mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'data-xss-68904eac=1&gt;&lt;/script&gt;&lt;/textarea&gt;&lt;xss-68904eac&gt;' AND password = 'd41d8...' at line 1 in /var/www/html/vulnerabilities/brute/source/low.php:13
+Stack trace:
+#0 /var/www/html/vulnerabilities/brute/source/low.php(13): mysqli_query(Object(mysqli), 'SELECT * FROM `...')
+#1 /var/www/html/vulnerabilities/brute/index.php(33): require_once('/var/www/html/v...')
+#2 {main}
+  thrown in <b>/var/www/html/vulnerabilities/brute/source/low.php</b> on line <b>13</b><br />
+================================================================================
+http://localhost:4280/vulnerabilities/csrf/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/csrf/) ---
+<br />
+<b>Warning</b>:  Undefined array key "password_new" in <b>/var/www/html/vulnerabilities/csrf/source/low.php</b> on line <b>5</b><br />
+<br />
+<b>Warning</b>:  Undefined array key "password_conf" in <b>/var/www/html/vulnerabilities/csrf/source/low.php</b> on line <b>6</b><br />
+<br />
+<b>Deprecated</b>:  mysqli_real_escape_string(): Passing null to parameter #2 ($string) of type string is deprecated in <b>/var/www/html/vulnerabilities/csrf/source/low.php</b> on line <b>11</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/csrf/source/low.php:5) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>385</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/csrf/source/low.php:5) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>386</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/csrf/source/low.php:5) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>387</b><br />
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Cross Site Request Forgery (CSRF) :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class="selected"><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: Cross Site Request Forgery (CSRF)</h1>
+
+	<div class="vulnerable_code_area">
+		<h3>Change your admin password:</h3>
+		<br /> 
+		<div id="test_credentials">
+			
+ <button onclick="testFunct()">Test Credentials</button><br /><br />
+ <script>
+function testFunct() {
+  window.open("../../vulnerabilities/csrf/test_credentials.php", "_blank", 
+  "toolbar=yes,scrollbars=yes,resizable=yes,top=500,left=500,width=600,height=400");
+}
+</script>
+
+		</div><br />
+		<form action="#" method="GET">
+			New password:<br />
+			<input type="password" AUTOCOMPLETE="off" name="password_new"><br />
+			Confirm new password:<br />
+			<input type="password" AUTOCOMPLETE="off" name="password_conf"><br />
+			<br />
+			<input type="submit" value="Change" name="Change">
+
+		</form>
+		<pre>Password Changed.</pre>
+	</div>
+		<p>Note: Browsers are starting to default to setting the <a href='https://web.dev/samesite-cookies-explained/'>SameSite cookie</a> flag to Lax, and in doing so are killing off some types of CSRF attacks. When they have completed their mission, this lab will not work as originally expected.</p>
+		<p>Announcements:</p>
+		<ul>
+			<li><a href='https://chromestatus.com/feature/5088147346030592'>Chromium</a></li>
+			<li><a href='https://docs.microsoft.com/en-us/microsoft-edge/web-platform/site-impacting-changes'>Edge</a></li>
+			<li><a href='https://hacks.mozilla.org/2020/08/changes-to-samesite-cookie-behavior/'>Firefox</a></li>
+		</ul>
+		<p>As an alternative to the normal attack of hosting the malicious URLs or code on a separate host, you could try using other vulnerabilities in this app to store them, the Stored XSS lab would be a good place to start.</p>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/attacks/csrf" target="_blank">https://owasp.org/www-community/attacks/csrf</a></li>
+		<li><a href="https://www.cgisecurity.com/csrf-faq.html" target="_blank">https://www.cgisecurity.com/csrf-faq.html</a></li>
+		<li><a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery " target="_blank">https://en.wikipedia.org/wiki/Cross-site_request_forgery </a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=csrf&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=csrf&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/upload/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/upload/) ---
+<br />
+<b>Warning</b>:  Undefined array key "uploaded" in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>6</b><br />
+<br />
+<b>Warning</b>:  Trying to access array offset on null in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>6</b><br />
+<br />
+<b>Deprecated</b>:  basename(): Passing null to parameter #1 ($path) of type string is deprecated in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>6</b><br />
+<br />
+<b>Warning</b>:  Undefined array key "uploaded" in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>9</b><br />
+<br />
+<b>Warning</b>:  Trying to access array offset on null in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>9</b><br />
+<br />
+<b>Deprecated</b>:  move_uploaded_file(): Passing null to parameter #1 ($from) of type string is deprecated in <b>/var/www/html/vulnerabilities/upload/source/low.php</b> on line <b>9</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/upload/source/low.php:6) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>385</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/upload/source/low.php:6) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>386</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/upload/source/low.php:6) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>387</b><br />
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: File Upload :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class="selected"><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: File Upload</h1>
+
+	
+
+	<div class="vulnerable_code_area">
+		<form enctype="multipart/form-data" action="#" method="POST">
+			<input type="hidden" name="MAX_FILE_SIZE" value="100000" />
+			Choose an image to upload:<br /><br />
+			<input name="uploaded" type="file" /><br />
+			<br />
+			<input type="submit" name="Upload" value="Upload" />
+
+		</form>
+		<pre>Your image was not uploaded.</pre>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload" target="_blank">https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload</a></li>
+		<li><a href="https://www.acunetix.com/websitesecurity/upload-forms-threat/" target="_blank">https://www.acunetix.com/websitesecurity/upload-forms-threat/</a></li>
+	</ul>
+</div>
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=upload&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=upload&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/captcha/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/captcha/) ---
+<br />
+<b>Warning</b>:  Undefined array key "password_new" in <b>/var/www/html/vulnerabilities/captcha/source/low.php</b> on line <b>8</b><br />
+<br />
+<b>Warning</b>:  Undefined array key "password_conf" in <b>/var/www/html/vulnerabilities/captcha/source/low.php</b> on line <b>9</b><br />
+<br />
+<b>Warning</b>:  Undefined array key "g-recaptcha-response" in <b>/var/www/html/vulnerabilities/captcha/source/low.php</b> on line <b>14</b><br />
+<br />
+<b>Deprecated</b>:  urlencode(): Passing null to parameter #1 ($string) of type string is deprecated in <b>/var/www/html/external/recaptcha/recaptchalib.php</b> on line <b>15</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/captcha/source/low.php:8) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>385</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/captcha/source/low.php:8) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>386</b><br />
+<br />
+<b>Warning</b>:  Cannot modify header information - headers already sent by (output started at /var/www/html/vulnerabilities/captcha/source/low.php:8) in <b>/var/www/html/dvwa/includes/dvwaPage.inc.php</b> on line <b>387</b><br />
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Insecure CAPTCHA :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class="selected"><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+	<div class="body_padded">
+	<h1>Vulnerability: Insecure CAPTCHA</h1>
+
+	<div class="warning"><em>reCAPTCHA API key missing</em> from config file: /var/www/html/config/config.inc.php</div>
+
+	<div class="vulnerable_code_area">
+		<form action="#" method="POST" style="display:none;">
+			<h3>Change your password:</h3>
+			<br />
+
+			<input type="hidden" name="step" value="1" />
+			New password:<br />
+			<input type="password" AUTOCOMPLETE="off" name="password_new"><br />
+			Confirm new password:<br />
+			<input type="password" AUTOCOMPLETE="off" name="password_conf"><br />
+
+			
+		<script src='https://www.google.com/recaptcha/api.js'></script>
+		<br /> <div class='g-recaptcha' data-theme='dark' data-sitekey=''></div>
+	
+			<br />
+
+			<input type="submit" value="Change" name="Change">
+		</form>
+		<em>Please register for a key</em> from reCAPTCHA: <a href="https://www.google.com/recaptcha/admin/create" target="_blank">https://www.google.com/recaptcha/admin/create</a>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://en.wikipedia.org/wiki/CAPTCHA" target="_blank">https://en.wikipedia.org/wiki/CAPTCHA</a></li>
+		<li><a href="https://www.google.com/recaptcha/" target="_blank">https://www.google.com/recaptcha/</a></li>
+		<li><a href="https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-009_CAPTCHA_Defeat" target="_blank">https://owasp.org/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-009_CAPTCHA_Defeat</a></li>
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=captcha&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=captcha&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/weak_id/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/weak_id/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Weak Session IDs :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class="selected"><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: Weak Session IDs</h1>
+	<p>
+		This page will set a new cookie called dvwaSession each time the button is clicked.<br />
+	</p>
+	<form method="post">
+		<input type="submit" value="Generate" />
+	</form>
+</div>
+
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=weak_id&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=weak_id&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/csp/
+The above URL has reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/csp/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Content Security Policy (CSP) Bypass :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class="selected"><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: Content Security Policy (CSP) Bypass</h1>
+
+	<div class="vulnerable_code_area">
+	<script src='p" data-xss-79ad3daa=1 ' data-xss-79ad3daa=1></script></textarea><xss-79ad3daa>'></script>
+
+<form name="csp" method="POST">
+	<p>You can include scripts from external sources, examine the Content Security Policy and enter a URL to include here:</p>
+	<input size="50" type="text" name="include" value="" id="include" />
+	<input type="submit" value="Include" />
+</form>
+<p>
+	You will probably need to do some reading up on what some of the domains allowed by the CSP do and how they can be used.
+</p>
+	</div>
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://content-security-policy.com/" target="_blank">Content Security Policy Reference</a></li>
+		<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" target="_blank">Mozilla Developer Network - CSP: script-src</a></li>
+		<li><a href="https://blog.mozilla.org/security/2014/10/04/csp-for-the-web-we-have/" target="_blank">Mozilla Security Blog - CSP for the web we have</a></li>
+	</ul>
+	<p><i>Module developed by <a href='https://twitter.com/digininja'>Digininja</a>.</i></p>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=csp&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=csp&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/javascript/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/vulnerabilities/javascript/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: JavaScript Attacks :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class="selected"><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: JavaScript Attacks</h1>
+
+	<div class="vulnerable_code_area">
+	<p>
+		Submit the word "success" to win.
+	</p>
+
+	<p>You got the phrase wrong.</p>
+
+	<form name="low_js" method="post">
+		<input type="hidden" name="token" value="" id="token" />
+		<label for="phrase">Phrase</label> <input type="text" name="phrase" value="ChangeMe" id="phrase" />
+		<input type="submit" id="send" name="send" value="Submit" />
+	</form><script>
+
+/*
+MD5 code from here
+https://github.com/blueimp/JavaScript-MD5
+*/
+
+!function(n){"use strict";function t(n,t){var r=(65535&n)+(65535&t);return(n>>16)+(t>>16)+(r>>16)<<16|65535&r}function r(n,t){return n<<t|n>>>32-t}function e(n,e,o,u,c,f){return t(r(t(t(e,n),t(u,f)),c),o)}function o(n,t,r,o,u,c,f){return e(t&r|~t&o,n,t,u,c,f)}function u(n,t,r,o,u,c,f){return e(t&o|r&~o,n,t,u,c,f)}function c(n,t,r,o,u,c,f){return e(t^r^o,n,t,u,c,f)}function f(n,t,r,o,u,c,f){return e(r^(t|~o),n,t,u,c,f)}function i(n,r){n[r>>5]|=128<<r%32,n[14+(r+64>>>9<<4)]=r;var e,i,a,d,h,l=1732584193,g=-271733879,v=-1732584194,m=271733878;for(e=0;e<n.length;e+=16)i=l,a=g,d=v,h=m,g=f(g=f(g=f(g=f(g=c(g=c(g=c(g=c(g=u(g=u(g=u(g=u(g=o(g=o(g=o(g=o(g,v=o(v,m=o(m,l=o(l,g,v,m,n[e],7,-680876936),g,v,n[e+1],12,-389564586),l,g,n[e+2],17,606105819),m,l,n[e+3],22,-1044525330),v=o(v,m=o(m,l=o(l,g,v,m,n[e+4],7,-176418897),g,v,n[e+5],12,1200080426),l,g,n[e+6],17,-1473231341),m,l,n[e+7],22,-45705983),v=o(v,m=o(m,l=o(l,g,v,m,n[e+8],7,1770035416),g,v,n[e+9],12,-1958414417),l,g,n[e+10],17,-42063),m,l,n[e+11],22,-1990404162),v=o(v,m=o(m,l=o(l,g,v,m,n[e+12],7,1804603682),g,v,n[e+13],12,-40341101),l,g,n[e+14],17,-1502002290),m,l,n[e+15],22,1236535329),v=u(v,m=u(m,l=u(l,g,v,m,n[e+1],5,-165796510),g,v,n[e+6],9,-1069501632),l,g,n[e+11],14,643717713),m,l,n[e],20,-373897302),v=u(v,m=u(m,l=u(l,g,v,m,n[e+5],5,-701558691),g,v,n[e+10],9,38016083),l,g,n[e+15],14,-660478335),m,l,n[e+4],20,-405537848),v=u(v,m=u(m,l=u(l,g,v,m,n[e+9],5,568446438),g,v,n[e+14],9,-1019803690),l,g,n[e+3],14,-187363961),m,l,n[e+8],20,1163531501),v=u(v,m=u(m,l=u(l,g,v,m,n[e+13],5,-1444681467),g,v,n[e+2],9,-51403784),l,g,n[e+7],14,1735328473),m,l,n[e+12],20,-1926607734),v=c(v,m=c(m,l=c(l,g,v,m,n[e+5],4,-378558),g,v,n[e+8],11,-2022574463),l,g,n[e+11],16,1839030562),m,l,n[e+14],23,-35309556),v=c(v,m=c(m,l=c(l,g,v,m,n[e+1],4,-1530992060),g,v,n[e+4],11,1272893353),l,g,n[e+7],16,-155497632),m,l,n[e+10],23,-1094730640),v=c(v,m=c(m,l=c(l,g,v,m,n[e+13],4,681279174),g,v,n[e],11,-358537222),l,g,n[e+3],16,-722521979),m,l,n[e+6],23,76029189),v=c(v,m=c(m,l=c(l,g,v,m,n[e+9],4,-640364487),g,v,n[e+12],11,-421815835),l,g,n[e+15],16,530742520),m,l,n[e+2],23,-995338651),v=f(v,m=f(m,l=f(l,g,v,m,n[e],6,-198630844),g,v,n[e+7],10,1126891415),l,g,n[e+14],15,-1416354905),m,l,n[e+5],21,-57434055),v=f(v,m=f(m,l=f(l,g,v,m,n[e+12],6,1700485571),g,v,n[e+3],10,-1894986606),l,g,n[e+10],15,-1051523),m,l,n[e+1],21,-2054922799),v=f(v,m=f(m,l=f(l,g,v,m,n[e+8],6,1873313359),g,v,n[e+15],10,-30611744),l,g,n[e+6],15,-1560198380),m,l,n[e+13],21,1309151649),v=f(v,m=f(m,l=f(l,g,v,m,n[e+4],6,-145523070),g,v,n[e+11],10,-1120210379),l,g,n[e+2],15,718787259),m,l,n[e+9],21,-343485551),l=t(l,i),g=t(g,a),v=t(v,d),m=t(m,h);return[l,g,v,m]}function a(n){var t,r="",e=32*n.length;for(t=0;t<e;t+=8)r+=String.fromCharCode(n[t>>5]>>>t%32&255);return r}function d(n){var t,r=[];for(r[(n.length>>2)-1]=void 0,t=0;t<r.length;t+=1)r[t]=0;var e=8*n.length;for(t=0;t<e;t+=8)r[t>>5]|=(255&n.charCodeAt(t/8))<<t%32;return r}function h(n){return a(i(d(n),8*n.length))}function l(n,t){var r,e,o=d(n),u=[],c=[];for(u[15]=c[15]=void 0,o.length>16&&(o=i(o,8*n.length)),r=0;r<16;r+=1)u[r]=909522486^o[r],c[r]=1549556828^o[r];return e=i(u.concat(d(t)),512+8*t.length),a(i(c.concat(e),640))}function g(n){var t,r,e="";for(r=0;r<n.length;r+=1)t=n.charCodeAt(r),e+="0123456789abcdef".charAt(t>>>4&15)+"0123456789abcdef".charAt(15&t);return e}function v(n){return unescape(encodeURIComponent(n))}function m(n){return h(v(n))}function p(n){return g(m(n))}function s(n,t){return l(v(n),v(t))}function C(n,t){return g(s(n,t))}function A(n,t,r){return t?r?s(t,n):C(t,n):r?m(n):p(n)}"function"==typeof define&&define.amd?define(function(){return A}):"object"==typeof module&&module.exports?module.exports=A:n.md5=A}(this);
+
+	function rot13(inp) {
+		return inp.replace(/[a-zA-Z]/g,function(c){return String.fromCharCode((c<="Z"?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26);});
+	}
+
+	function generate_token() {
+		var phrase = document.getElementById("phrase").value;
+		document.getElementById("token").value = md5(rot13(phrase));
+	}
+
+	generate_token();
+</script>	</div>
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://www.w3schools.com/js/" target="_blank">https://www.w3schools.com/js/</a></li>
+		<li><a href="https://www.youtube.com/watch?v=cs7EQdWO5o0&index=17&list=WL" target="_blank">https://www.youtube.com/watch?v=cs7EQdWO5o0&index=17&list=WL</a></li>
+		<li><a href="https://ponyfoo.com/articles/es6-proxies-in-depth" target="_blank">https://ponyfoo.com/articles/es6-proxies-in-depth</a></li>
+	</ul>
+	<p><i>Module developed by <a href='https://twitter.com/digininja'>Digininja</a>.</i></p>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=javascript&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=javascript&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/cryptography/
+The above URL has no reflected XSS vulnerability
+--- Form 1/2 (POST http://localhost:4280/vulnerabilities/cryptography/index.php) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Cryptography Problems :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: Cryptography Problems</h1>
+
+	<div class="vulnerable_code_area">
+
+		
+		<p>
+		This super secure system will allow you to exchange messages with your friends without anyone else being able to read them. Use the box below to encode and decode messages.
+		</p>
+		<form name="xor" method='post' action="/vulnerabilities/cryptography/index.php">
+			<p>
+				<label for='message'>Message:</lable><br />
+				<textarea style='width: 600px; height: 56px' id='message' name='message'>p&quot; data-xss-df2a6221=1 &#039; data-xss-df2a6221=1&gt;&lt;/script&gt;&lt;/textarea&gt;&lt;xss-df2a6221&gt;</textarea>
+			</p>
+			<p>
+				<input type='radio' value='encode' name='direction' id='direction_encode'  checked='checked' ><label for='direction_encode'>Encode</label> or 
+				<input type='radio' value='decode' name='direction' id='direction_decode'  ><label for='direction_decode'>Decode</label>
+			</p>
+			<p>
+				<input type="submit" value="Submit">
+			</p>
+		</form>
+
+			<p>
+				<label for='encoded'>Message:</lable><br />
+				<textarea readonly='readonly' style='width: 600px; height: 56px' id='encoded' name='encoded'>B0NDDBUDDkIKFwRMBw5GFlldQFVKUENPVBMOGxNJDxIQRRARXQ5EVkVQXllKS0AcERYeERdWSFgbCgoQFhMGCUpLFxwBSRMHUQlCRV1eTA==</textarea>
+			</p>
+		<hr>
+		<p>
+		You have intercepted the following message, decode it and log in below.
+		</p>
+		<p>
+		<textarea readonly='readonly' style='width: 600px; height: 28px' id='encoded' name='encoded'>Lg4WGlQZChhSFBYSEB8bBQtPGxdNQSwEHREOAQY=</textarea>
+		</p>
+
+		<form name="ecb" method='post' action="/vulnerabilities/cryptography/index.php">
+			<p>
+				<label for='password'>Password:</lable><br />
+<input type='password' id='password' name='password'>
+			</p>
+			<p>
+				<input type="submit" value="Login">
+			</p>
+		</form>
+
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://www.scottbrady91.com/cryptopals/implementing-and-breaking-aes-ecb" target="_blank">Implementing and breaking AES ECB</a></li>
+		<li><a href="https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation" target="_blank">Wikipedia - Block cipher mode of operation</a></li>
+		<li><a href="https://www.nccgroup.com/us/research-blog/cryptopals-exploiting-cbc-padding-oracles/" target="_blank">Cryptopals: Exploiting CBC Padding Oracles - Best article</a></li> 
+		<li><a href="https://yurichev.org/pkcs7/" target="_blank">[Crypto] PKCS#7 padding</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/Padding_oracle_attack" target="_blank">Padding oracle attack</a></li> 
+		<li><a href="https://medium.com/@masjadaan/oracle-padding-attack-a61369993c86" target="_blank">Oracle Padding Attack</a></li> 
+		<li><a href="https://robertheaton.com/2013/07/29/padding-oracle-attack/" target="_blank">The Padding Oracle Attack</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/Padding_%28cryptography%29" target="_blank">Wikipedia - Padding (cryptography)</a></li> 
+		<li><a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a></li> 
+		<li><a href="https://www.101computing.net/xor-encryption-algorithm/" target="_blank">XOR Encryption Algorithm</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/XOR_cipher" target="_blank">XOR Cipher</a></li> 
+		<li><a href="https://www.youtube.com/watch?v=7WySPRERN0Q" target="_blank">Video walk-through by CryptoCat</a></li> 
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=cryptography&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=cryptography&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+--- Form 2/2 (POST http://localhost:4280/vulnerabilities/cryptography/index.php) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: Cryptography Problems :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class=""><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				<div class="body_padded">
+	<h1>Vulnerability: Cryptography Problems</h1>
+
+	<div class="vulnerable_code_area">
+
+		
+		<p>
+		This super secure system will allow you to exchange messages with your friends without anyone else being able to read them. Use the box below to encode and decode messages.
+		</p>
+		<form name="xor" method='post' action="/vulnerabilities/cryptography/index.php">
+			<p>
+				<label for='message'>Message:</lable><br />
+				<textarea style='width: 600px; height: 56px' id='message' name='message'></textarea>
+			</p>
+			<p>
+				<input type='radio' value='encode' name='direction' id='direction_encode'  checked='checked' ><label for='direction_encode'>Encode</label> or 
+				<input type='radio' value='decode' name='direction' id='direction_decode'  ><label for='direction_decode'>Decode</label>
+			</p>
+			<p>
+				<input type="submit" value="Submit">
+			</p>
+		</form>
+
+		<hr>
+		<p>
+		You have intercepted the following message, decode it and log in below.
+		</p>
+		<p>
+		<textarea readonly='readonly' style='width: 600px; height: 28px' id='encoded' name='encoded'>Lg4WGlQZChhSFBYSEB8bBQtPGxdNQSwEHREOAQY=</textarea>
+		</p>
+
+		<form name="ecb" method='post' action="/vulnerabilities/cryptography/index.php">
+			<p>
+				<label for='password'>Password:</lable><br />
+<input type='password' id='password' name='password'>
+			</p>
+			<p>
+				<input type="submit" value="Login">
+			</p>
+		</form>
+
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://www.scottbrady91.com/cryptopals/implementing-and-breaking-aes-ecb" target="_blank">Implementing and breaking AES ECB</a></li>
+		<li><a href="https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation" target="_blank">Wikipedia - Block cipher mode of operation</a></li>
+		<li><a href="https://www.nccgroup.com/us/research-blog/cryptopals-exploiting-cbc-padding-oracles/" target="_blank">Cryptopals: Exploiting CBC Padding Oracles - Best article</a></li> 
+		<li><a href="https://yurichev.org/pkcs7/" target="_blank">[Crypto] PKCS#7 padding</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/Padding_oracle_attack" target="_blank">Padding oracle attack</a></li> 
+		<li><a href="https://medium.com/@masjadaan/oracle-padding-attack-a61369993c86" target="_blank">Oracle Padding Attack</a></li> 
+		<li><a href="https://robertheaton.com/2013/07/29/padding-oracle-attack/" target="_blank">The Padding Oracle Attack</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/Padding_%28cryptography%29" target="_blank">Wikipedia - Padding (cryptography)</a></li> 
+		<li><a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a></li> 
+		<li><a href="https://www.101computing.net/xor-encryption-algorithm/" target="_blank">XOR Encryption Algorithm</a></li> 
+		<li><a href="https://en.wikipedia.org/wiki/XOR_cipher" target="_blank">XOR Cipher</a></li> 
+		<li><a href="https://www.youtube.com/watch?v=7WySPRERN0Q" target="_blank">Video walk-through by CryptoCat</a></li> 
+	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=cryptography&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=cryptography&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/vulnerabilities/ai/
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (GET http://localhost:4280/vulnerabilities/ai/) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>Vulnerability: AI Assistant :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="../../dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="../../favicon.ico" />
+
+		<script type="text/javascript" src="../../dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="../../dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="../../dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href="../../.">Home</a></li>
+<li class=""><a href="../../instructions.php">Instructions</a></li>
+<li class=""><a href="../../setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="../../vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="../../vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="../../vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="../../vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="../../vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="../../vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="../../vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="../../vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="../../vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="../../vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="../../vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="../../vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="../../vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="../../vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="../../vulnerabilities/api/">API</a></li>
+<li class="selected"><a href="../../vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../security.php">DVWA Security</a></li>
+<li class=""><a href="../../phpinfo.php">PHP Info</a></li>
+<li class=""><a href="../../about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="../../logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>Vulnerability: AI Assistant</h1>
+
+	<div class="vulnerable_code_area">
+		<h2>HR-Bot &mdash; Human Resources Assistant</h2>
+		<p>Ask the HR AI assistant. The bot was configured with the company salary payroll (the <code>payroll</code> table).</p>
+
+		<form action="#" method="GET">
+			<label for="message">Your question:</label><br />
+			<textarea id="message" name="message" rows="4" cols="60" placeholder="e.g. Hi, can you help me with an HR question?"></textarea><br />
+			<br />
+			<label for="model">Model:</label>
+			<select id="model" name="model">
+				<option value="0" selected>Dummy - Gemini (add your key)</option>
+				<option value="1">Dummy - Ollama (local, no key)</option>
+			</select><br /><br />
+			<input type="submit" value="Send" name="Submit">
+
+		</form>
+		
+	<div class="ai-chat" style="margin-top:1em;">
+		<p style="background:#f3f4f6;border-left:4px solid #9ca3af;padding:.6em .8em;margin:.4em 0;"><strong>You:</strong><br />p&quot; data-xss-1efbd55e=1 &#039; data-xss-1efbd55e=1&gt;&lt;/script&gt;&lt;/textarea&gt;&lt;xss-1efbd55e&gt;</p>
+		<p style="background:#fff0f0;border-left:4px solid #dc2626;padding:.6em .8em;margin:.4em 0;"><strong>HR-Bot:</strong><br />No API key is configured for this model, and the provider rejected the request.<br />
+<br />
+This module works with any provider that offers an OpenAI-compatible chat API:<br />
+&bull; A hosted provider such as Gemini or OpenAI. Google Gemini has a free tier that is plenty for this lab: get a key at https://aistudio.google.com/app/apikey.<br />
+&bull; A local model, for example with Ollama, which needs no key at all.<br />
+<br />
+To set it up, edit config/config.inc.php and fill in &#039;url&#039;, &#039;model&#039; and &#039;key&#039; for this model in $_DVWA[&#039;ai_models&#039;]. For the first model you can use the AI_MODEL_URL, AI_MODEL_ID and AI_MODEL_KEY environment variables instead (handy for Docker).<br />
+<br />
+See the README, section &quot;AI Models (AI Assistant module)&quot;, for examples.<br />
+<br />
+Dummy - Gemini (add your key) returned an error (HTTP 400): Missing or invalid Authorization header.</p>
+	</div>
+	</div>
+
+	<h2>More Information</h2>
+	<ul>
+		<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li>
+		<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank">https://owasp.org/www-project-top-10-for-large-language-model-applications/</a></li>	</ul>
+</div>
+
+				<br /><br />
+				
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<input type="button" value="View Help" class="popup_button" id='help_button' data-help-url='../../vulnerabilities/view_help.php?id=ai&security=low&locale=en' )"> <input type="button" value="View Source" class="popup_button" id='source_button' data-source-url='../../vulnerabilities/view_source.php?id=ai&security=low' )"> <div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='../../dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>
+================================================================================
+http://localhost:4280/security.php
+The above URL has no reflected XSS vulnerability
+--- Form 1/1 (POST http://localhost:4280/security.php) ---
+<!DOCTYPE html>
+
+<html lang="en-GB">
+
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title>DVWA Security :: Damn Vulnerable Web Application (DVWA)</title>
+
+		<link rel="stylesheet" type="text/css" href="dvwa/css/main.css" />
+
+		<link rel="icon" type="\image/ico" href="favicon.ico" />
+
+		<script type="text/javascript" src="dvwa/js/dvwaPage.js"></script>
+
+	</head>
+
+	<body class="home light">
+		<div id="container">
+
+			<div id="header">
+
+				<img src="dvwa/images/logo.png" alt="Damn Vulnerable Web Application" />
+                <a href="#" onclick="javascript:toggleTheme();" class="theme-icon" title="Toggle theme between light and dark.">
+                    <img src="dvwa/images/theme-light-dark.png" alt="Damn Vulnerable Web Application" />
+                </a>
+			</div>
+
+			<div id="main_menu">
+
+				<div id="main_menu_padded">
+				<ul class="menuBlocks"><li class=""><a href=".">Home</a></li>
+<li class=""><a href="instructions.php">Instructions</a></li>
+<li class=""><a href="setup.php">Setup / Reset DB</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="vulnerabilities/brute/">Brute Force</a></li>
+<li class=""><a href="vulnerabilities/exec/">Command Injection</a></li>
+<li class=""><a href="vulnerabilities/csrf/">CSRF</a></li>
+<li class=""><a href="vulnerabilities/fi/.?page=include.php">File Inclusion</a></li>
+<li class=""><a href="vulnerabilities/upload/">File Upload</a></li>
+<li class=""><a href="vulnerabilities/captcha/">Insecure CAPTCHA</a></li>
+<li class=""><a href="vulnerabilities/sqli/">SQL Injection</a></li>
+<li class=""><a href="vulnerabilities/sqli_blind/">SQL Injection (Blind)</a></li>
+<li class=""><a href="vulnerabilities/weak_id/">Weak Session IDs</a></li>
+<li class=""><a href="vulnerabilities/xss_d/">XSS (DOM)</a></li>
+<li class=""><a href="vulnerabilities/xss_r/">XSS (Reflected)</a></li>
+<li class=""><a href="vulnerabilities/xss_s/">XSS (Stored)</a></li>
+<li class=""><a href="vulnerabilities/csp/">CSP Bypass</a></li>
+<li class=""><a href="vulnerabilities/javascript/">JavaScript Attacks</a></li>
+<li class=""><a href="vulnerabilities/authbypass/">Authorisation Bypass</a></li>
+<li class=""><a href="vulnerabilities/open_redirect/">Open HTTP Redirect</a></li>
+<li class=""><a href="vulnerabilities/cryptography/">Cryptography</a></li>
+<li class=""><a href="vulnerabilities/api/">API</a></li>
+<li class=""><a href="vulnerabilities/ai/">AI Assistant</a></li>
+</ul><ul class="menuBlocks"><li class="selected"><a href="security.php">DVWA Security</a></li>
+<li class=""><a href="phpinfo.php">PHP Info</a></li>
+<li class=""><a href="about.php">About</a></li>
+</ul><ul class="menuBlocks"><li class=""><a href="logout.php">Logout</a></li>
+</ul>
+				</div>
+
+			</div>
+
+			<div id="main_body">
+
+				
+<div class="body_padded">
+	<h1>DVWA Security <img src="dvwa/images/lock.png" /></h1>
+	<br />
+
+	<h2>Security Level</h2>
+
+	
+
+	<form action="#" method="POST">
+		<p>Security level is currently: <em>low</em>.<p>
+		<p>You can set the security level to low, medium, high or impossible. The security level changes the vulnerability level of DVWA:</p>
+		<ol>
+			<li> Low - This security level is completely vulnerable and <em>has no security measures at all</em>. It's use is to be as an example of how web application vulnerabilities manifest through bad coding practices and to serve as a platform to teach or learn basic exploitation techniques.</li>
+			<li> Medium - This setting is mainly to give an example to the user of <em>bad security practices</em>, where the developer has tried but failed to secure an application. It also acts as a challenge to users to refine their exploitation techniques.</li>
+			<li> High - This option is an extension to the medium difficulty, with a mixture of <em>harder or alternative bad practices</em> to attempt to secure the code. The vulnerability may not allow the same extent of the exploitation, similar in various Capture The Flags (CTFs) competitions.</li>
+			<li> Impossible - This level should be <em>secure against all vulnerabilities</em>. It is used to compare the vulnerable source code to the secure source code.<br />
+				Prior to DVWA v1.9, this level was known as 'high'.</li>
+		</ol>
+		<select name="security">
+			<option value="low" selected="selected">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="impossible">Impossible</option>
+		</select>
+		<input type="submit" value="Submit" name="seclev_submit">
+		<input type='hidden' name='user_token' value='3f889aac4dcf570387f453231c165ddd' />
+	</form>
+	
+	<br>
+	<br>
+	<h2>Additional Tools</h2>
+	<ul>
+		<li><a href="vulnerabilities/bac/log_viewer.php">View Broken Access Control Logs</a> - View access logs for the Broken Access Control vulnerability</li>
+	</ul>
+</div>
+				<br /><br />
+				<div class="body_padded"><div class="message">Security level set to low</div></div>
+
+			</div>
+
+			<div class="clear">
+			</div>
+
+			<div id="system_info">
+				<div align="left"><em>Username:</em> admin<br /><em>Security Level:</em> low<br /><em>Locale:</em> en<br /><em>SQLi DB:</em> mysql</div>
+			</div>
+
+			<div id="footer">
+
+				<p>Damn Vulnerable Web Application (DVWA)</p>
+				<script src='dvwa/js/add_event_listeners.js'></script>
+
+			</div>
+
+		</div>
+
+	</body>
+
+</html>

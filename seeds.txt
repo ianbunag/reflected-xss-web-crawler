@@ -1,0 +1,7 @@
+50
+http://localhost:4280/vulnerabilities/xss_d/
+http://localhost:4280/vulnerabilities/xss_r/
+http://localhost:4280/vulnerabilities/xss_s/
+http://localhost:4280/vulnerabilities/exec/
+http://localhost:4280/vulnerabilities/sqli/
+http://localhost:4280/vulnerabilities/sqli_blind/

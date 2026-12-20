@@ -1,0 +1,4 @@
+requests==2.32.5
+beautifulsoup4==4.15.0
+# Pin urllib3 v1 because urllib3 v2 emits NotOpenSSLWarning on macOS Python 3.9 LibreSSL 2.8.3.
+urllib3==1.26.20
